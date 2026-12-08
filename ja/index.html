@@ -1134,5 +1134,40 @@ fetch('faq.json?v=' + Date.now()).then(r => r.json()).then(j => {
 }).catch(() => renderFaq());
 $('#faqQ').addEventListener('input', renderFaq);
 </script>
+<!-- 대관·단체 문의 접수 중단 (2026-12-08, 코치님 지시). 다시 열 때: 이 블록 전체 삭제 + Google Form '응답받기' 켜기 -->
+<style>
+#xmas,#mbar,#modes,.appr,.grp-note,.inq .lead,#f,#done,#est,#estG,.faq-more,#tbl p:last-child{display:none!important}
+.inq-grid{display:block!important}
+.ch[data-track="group"],.ch[data-track="full"]{opacity:.45;pointer-events:none}
+.closed-note{background:#FFFDFC;border:2px solid var(--wine);border-radius:18px;padding:28px 26px;max-width:720px}
+.closed-note b{display:block;font-size:20px;color:var(--wine);margin-bottom:8px}
+.closed-note p{margin:0 0 16px;color:#333;line-height:1.6}
+.closed-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:var(--wine);color:#FFFDFC;text-align:center;padding:10px 16px;font-size:14px;font-weight:600}
+.closed-bar a{color:#FFC100;margin-left:6px}
+</style>
+<script>
+(function(){
+  var L=(document.documentElement.lang||'ko').slice(0,2);
+  var T={
+    ko:{bar:'현재 대관 · 단체 예약 문의를 받지 않고 있어요.',link:'12명 이하 예약하기',h:'지금은 대관 · 단체 예약 문의를 받지 않아요.',p:'양해 부탁드려요. 12명 이하 테이블 · 룸 예약은 네이버 예약으로 바로 하실 수 있어요.',btn:'테이블 · 룸 예약하기 →',go:'지금은 문의를 받지 않아요'},
+    en:{bar:'We are not accepting private event or group booking inquiries at the moment.',link:'Book for up to 12',h:'Private event and group inquiries are currently closed.',p:'Thank you for your understanding. Table and room bookings for up to 12 guests are still available online.',btn:'Book a table or room →',go:'Not accepting inquiries now'},
+    ja:{bar:'現在、貸切・団体予約のお問い合わせを受け付けておりません。',link:'12名以下のご予約',h:'現在、貸切・団体予約のお問い合わせは停止中です。',p:'ご了承ください。12名以下のテーブル・個室のご予約はオンラインで可能です。',btn:'テーブル・個室を予約 →',go:'現在受付停止中'},
+    zh:{bar:'目前暂不接受包场及团体预订咨询。',link:'12人以下预订',h:'目前暂停接受包场及团体预订咨询。',p:'敬请谅解。12人以下的桌位·包间仍可在线预订。',btn:'预订桌位·包间 →',go:'目前暂停咨询'}
+  }[L]||null; if(!T) return;
+  function run(){
+    var bar=document.createElement('div'); bar.className='closed-bar';
+    bar.innerHTML=T.bar+' <a href="#choose">'+T.link+'</a>';
+    document.body.appendChild(bar);
+    var g=document.querySelector('#inquiry .inq-grid > div');
+    if(g){ var n=document.createElement('div'); n.className='closed-note';
+      n.innerHTML='<b>'+T.h+'</b><p>'+T.p+'</p><a class="btn btn-wine" href="#choose">'+T.btn+'</a>'; g.prepend(n); }
+    document.querySelectorAll('.ch[data-track="group"] .go,.ch[data-track="full"] .go').forEach(function(s){s.textContent=T.go;});
+    var f=document.getElementById('f'); if(f){ f.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();},true);
+      var b=document.getElementById('sendBtn'); if(b) b.disabled=true; }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+})();
+</script>
+
 </body>
 </html>
