@@ -437,7 +437,7 @@ footer{background:#0A1F17}
 <div class="stats">
   <div class="wrap grid">
     <div><b>64 wines</b><span>poured straight from the tap</span></div>
-    <div><b>5 locations</b><span>Cheonggye · Seoyeouido · Sangam · Magok · Dongdaemun</span></div>
+    <div><b>4 locations</b><span>Cheonggye · Seoyeouido · Sangam · Dongdaemun</span></div>
     <div><b>24 hrs</b><span>to a detailed quote</span></div>
     <div><b>Dedicated manager</b><span>From first inquiry to the day itself</span></div>
   </div>
@@ -473,7 +473,6 @@ footer{background:#0A1F17}
       <div class="tbl-g">
         <a href="https://m.booking.naver.com/booking/6/bizes/1180715/items/6096170" target="_blank" rel="noopener"><b>Cheonggye</b><span>Hall table for 6–8</span></a>
         <a href="https://map.naver.com/p/search/%ED%83%AD%EC%83%B5%EB%B0%94%20%EC%83%81%EC%95%94" target="_blank" rel="noopener"><b>Sangam</b><span>View on Naver</span></a>
-        <a href="https://m.booking.naver.com/booking/6/bizes/1713764/items/7996202" target="_blank" rel="noopener"><b>Magok</b><span>Room for 4–8</span></a>
         <a href="https://m.booking.naver.com/booking/6/bizes/1125285/items/6052917" target="_blank" rel="noopener"><b>Dongdaemun</b><span>Room for 6–8</span></a>
         <a href="https://map.naver.com/p/search/%ED%83%AD%EC%83%B5%EB%B0%94%20%EC%84%9C%EC%97%AC%EC%9D%98%EB%8F%84" target="_blank" rel="noopener"><b>Seoyeouido</b><span>Coming soon</span></a>
       </div>
@@ -531,7 +530,6 @@ footer{background:#0A1F17}
     </div>
     <div class="sp-row">
       <div class="sp"><img src="../assets/loc_sangam.jpg" alt="Sangam" loading="lazy"><div class="t"><h3>Sangam · DMC</h3><p>In the heart of the broadcast and media district. Great for company gatherings.</p></div></div>
-      <div class="sp"><img src="../assets/loc_magok.jpg" alt="Magok" loading="lazy"><div class="t"><h3>Magok · VL Le West</h3><p>Glass-walled room with white sofas, for 4–8 guests.</p></div></div>
       <div class="sp"><img src="../assets/loc_dongdaemun.jpg" alt="Dongdaemun Doota" loading="lazy"><div class="t"><h3>Dongdaemun · Doota</h3><p>Inside Doota Mall, rooms for 6–8. A glass to end your shopping day.</p></div></div>
     </div>
   </div>
@@ -733,7 +731,7 @@ footer{background:#0A1F17}
             <div class="err">Please enter the number of guests.</div></div>
           <div class="fld"><div class="lb">Preferred location</div>
             <div class="chips" data-name="희망 지점" data-single>
-              <button type="button" class="chip" data-v="청계 · 삼일빌딩">Cheonggye · Samil Building</button><button type="button" class="chip" data-v="서여의도 · 파라곤">Seoyeouido · Paragon</button><button type="button" class="chip" data-v="상암">Sangam</button><button type="button" class="chip" data-v="마곡">Magok</button><button type="button" class="chip" data-v="동대문 · 두타">Dongdaemun · Doota</button><button type="button" class="chip" data-v="추천해 주세요">Recommend one for me</button>
+              <button type="button" class="chip" data-v="청계 · 삼일빌딩">Cheonggye · Samil Building</button><button type="button" class="chip" data-v="서여의도 · 파라곤">Seoyeouido · Paragon</button><button type="button" class="chip" data-v="상암">Sangam</button><button type="button" class="chip" data-v="동대문 · 두타">Dongdaemun · Doota</button><button type="button" class="chip" data-v="추천해 주세요">Recommend one for me</button>
             </div></div>
           <div class="fld only-full"><div class="lb">Type of hire</div>
             <div class="chips" data-name="대관 형태" data-single>
@@ -882,22 +880,22 @@ const L = {
   ko:{custom:'맞춤 견적', customCalc:g=>`${g}명 · 예산과 구성에 맞춰 설계`, needG:'인원을 알려주세요', calc:(n,p,g)=>`${n} 1인 ${p}만원 × ${g}명`,
       opt:n=>`${n}개 · 견적서에서 안내`, none:'없음', wk:['일','월','화','수','목','금','토'], month:(y,m)=>`${y}년 ${m}월`,
       fWeekend:'주말 전체 대관은 지점별 최소 이용 금액이 적용될 수 있어요.', fLong:'3시간 초과분은 시간 연장 금액이 더해져요.',
-      fSun:'서여의도는 일요일 휴무예요.', fRoom:'마곡·동대문 룸은 8인까지예요. 큰 모임은 다른 지점을 추천해 드려요.', fHot:'선택한 날짜에 연말·주말·공휴일이 있어요. 빠르게 마감되니 서둘러 주세요.',
+      fSun:'서여의도는 일요일 휴무예요.', fRoom:'동대문 룸은 8인까지예요. 큰 모임은 다른 지점을 추천해 드려요.', fHot:'선택한 날짜에 연말·주말·공휴일이 있어요. 빠르게 마감되니 서둘러 주세요.',
       max3:'날짜는 3개까지 고를 수 있어요.', sending:'보내는 중…', upd:'최종 업데이트 ', nofaq:'찾는 질문이 없어요. 아래에서 질문을 남겨 주세요.', all:'전체', ref:'참고 금액'},
   en:{custom:'Custom quote', customCalc:g=>`${g} guests · tailored to your budget`, needG:'Tell us your guest count', calc:(n,p,g)=>`${n} ₩${(p*10000).toLocaleString('en-US')} × ${g} guests`,
       opt:n=>`${n} selected · priced in your quote`, none:'None', wk:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], month:(y,m)=>new Date(y,m-1,1).toLocaleString('en-US',{month:'long',year:'numeric'}),
       fWeekend:'Weekend full buyouts may have a minimum spend per location.', fLong:'Hours beyond 3 are charged as an extension.',
-      fSun:'Seoyeouido is closed on Sundays.', fRoom:'Magok and Dongdaemun rooms seat up to 8. We will suggest another location for larger groups.', fHot:'Your dates include year-end, weekend or holiday dates. These book out fast.',
+      fSun:'Seoyeouido is closed on Sundays.', fRoom:'Dongdaemun rooms seat up to 8. We will suggest another location for larger groups.', fHot:'Your dates include year-end, weekend or holiday dates. These book out fast.',
       max3:'You can pick up to 3 dates.', sending:'Sending…', upd:'Last updated ', nofaq:'No matching question. Leave your question below.', all:'All', ref:'estimate'},
   ja:{custom:'個別見積もり', customCalc:g=>`${g}名 · ご予算に合わせてご提案`, needG:'人数を入力してください', calc:(n,p,g)=>`${n} 1名 ₩${(p*10000).toLocaleString('ja-JP')} × ${g}名`,
       opt:n=>`${n}件 · お見積もりでご案内`, none:'なし', wk:['日','月','火','水','木','金','土'], month:(y,m)=>`${y}年${m}月`,
       fWeekend:'週末の貸切は店舗ごとに最低利用金額がある場合があります。', fLong:'3時間を超える分は延長料金がかかります。',
-      fSun:'西汝矣島店は日曜定休です。', fRoom:'麻谷・東大門の個室は8名までです。大人数の場合は別の店舗をご提案します。', fHot:'年末・週末・祝日が含まれています。早めに埋まるのでお急ぎください。',
+      fSun:'西汝矣島店は日曜定休です。', fRoom:'東大門の個室は8名までです。大人数の場合は別の店舗をご提案します。', fHot:'年末・週末・祝日が含まれています。早めに埋まるのでお急ぎください。',
       max3:'日付は3つまで選べます。', sending:'送信中…', upd:'最終更新 ', nofaq:'該当する質問がありません。下からご質問ください。', all:'すべて', ref:'参考金額'},
   zh:{custom:'定制报价', customCalc:g=>`${g}人 · 按预算定制`, needG:'请填写人数', calc:(n,p,g)=>`${n} 每人 ₩${(p*10000).toLocaleString('zh-CN')} × ${g}人`,
       opt:n=>`已选${n}项 · 报价中说明`, none:'无', wk:['日','一','二','三','四','五','六'], month:(y,m)=>`${y}年${m}月`,
       fWeekend:'周末包场可能有各门店的最低消费。', fLong:'超过3小时的部分按延时计费。',
-      fSun:'西汝矣岛店周日休息。', fRoom:'麻谷、东大门包间最多8人。人数较多时我们会推荐其他门店。', fHot:'所选日期包含年末、周末或节假日，预订很快，请尽早咨询。',
+      fSun:'西汝矣岛店周日休息。', fRoom:'东大门包间最多8人。人数较多时我们会推荐其他门店。', fHot:'所选日期包含年末、周末或节假日，预订很快，请尽早咨询。',
       max3:'最多可选择3个日期。', sending:'发送中…', upd:'最后更新 ', nofaq:'没有找到相关问题，请在下方留言。', all:'全部', ref:'参考金额'},
 }[LANG] || null;
 const T = L || {};
@@ -934,7 +932,7 @@ const chipVal = name => { const g = document.querySelector(`.chips[data-name="${
 const chipShow = name => { const g = document.querySelector(`.chips[data-name="${name}"]`); return g ? [...g.querySelectorAll('.chip.on')].map(c => clean(c).replace(/\s*\d.*$/,'')).join(', ') : ''; };
 // ---------- 매장 접수 모드 (?store=청계) ----------
 const STORE = (new URLSearchParams(location.search).get('store') || '').trim();
-const STORES = ['청계','서여의도','상암','마곡','동대문'];
+const STORES = ['청계','서여의도','상암','동대문'];
 const IS_STORE = STORES.includes(STORE);
 if (IS_STORE) {
   const bn = document.createElement('div');
@@ -1054,7 +1052,7 @@ function update(){
   if(ds.some(d => d.getDay()===0||d.getDay()===6) && /전체/.test(chipVal('대관 형태'))) flags.push(T.fWeekend);
   if(/4시간|5시간/.test(chipVal('이용 시간'))) flags.push(T.fLong);
   if(ds.some(d => d.getDay()===0) && /서여의도/.test(chipVal('희망 지점'))) flags.push(T.fSun);
-  if((+gIn.value||0) > 8 && /마곡|동대문/.test(chipVal('희망 지점')) && /룸/.test(chipVal('대관 형태'))) flags.push(T.fRoom);
+  if((+gIn.value||0) > 8 && /동대문/.test(chipVal('희망 지점')) && /룸/.test(chipVal('대관 형태'))) flags.push(T.fRoom);
   const fl = $('#eFlag'); fl.style.display = flags.length ? 'block' : 'none'; fl.innerHTML = flags.join('<br>');
 }
 update();
